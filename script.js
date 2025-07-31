@@ -1,5 +1,5 @@
-import * as React from 'react';
-import { createRoot } from 'react-dom/client';
+import React from 'react';
+import ReactDOM from 'react-dom/client';
 
 const { useState, useEffect, useSyncExternalStore } = React;
 
@@ -137,7 +137,6 @@ function ProjectViewer({ project, onClose }) {
     );
 }
 
-
 function App() {
     const gemProjects = useSyncExternalStore(
         room.collection(COLLECTION_TYPE).subscribe,
@@ -147,8 +146,12 @@ function App() {
     const [selectedProject, setSelectedProject] = useState(null);
 
     useEffect(() => {
-        projectFinder(); // Run once on load
+        // Run once on load, then set an interval.
+        // The immediate call ensures we don't wait 5 minutes for the first run.
+        projectFinder(); 
         const intervalId = setInterval(projectFinder, PROJECT_FINDER_INTERVAL_MS);
+        
+        // Cleanup interval on component unmount
         return () => clearInterval(intervalId);
     }, []);
 
@@ -172,5 +175,5 @@ function App() {
     );
 }
 
-const root = createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(<App />);
