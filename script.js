@@ -1,5 +1,7 @@
-import React, { useState, useEffect, useSyncExternalStore } from 'react';
+import * as React from 'react';
 import { createRoot } from 'react-dom/client';
+
+const { useState, useEffect, useSyncExternalStore } = React;
 
 const room = new WebsimSocket();
 
@@ -172,4 +174,3 @@ function App() {
 
 const root = createRoot(document.getElementById('root'));
 root.render(<App />);
-
